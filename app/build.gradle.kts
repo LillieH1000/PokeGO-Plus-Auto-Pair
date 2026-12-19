@@ -27,13 +27,11 @@ android {
     }
 
     buildTypes {
-        debug {
-            isMinifyEnabled = false
-            isDebuggable = true
-        }
         release {
-            isMinifyEnabled = false
-            isDebuggable = false
+            optimization {
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
         }
     }
 
